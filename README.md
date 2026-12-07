@@ -4,7 +4,7 @@ Nextflow pipeline for SLAP2 sessions, using steps from
 [slap2-processing](https://github.com/AllenNeuralDynamics/slap2-processing).
 
 ```bash
-nextflow run . -profile docker --input data --outdir results
+nextflow run pipeline/main.nf -profile docker --input data --outdir results
 ```
 
 Profiles: `codeocean`, `docker`, `slurm`, `test`.

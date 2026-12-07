@@ -24,4 +24,4 @@ jobs:
           version: "25.10.0"
 
       - name: Stub run
-        run: nextflow run . -profile test -stub-run
+        run: nextflow run pipeline/main.nf -profile test -stub-run
