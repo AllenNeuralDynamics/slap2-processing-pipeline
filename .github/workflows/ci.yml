@@ -1,0 +1,28 @@
+# Run the pipeline with stub tasks, which needs no images.
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  stub-run:
+    name: Stub run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: "25.10.0"
+
+      - name: Stub run
+        run: nextflow run . -profile test -stub-run
