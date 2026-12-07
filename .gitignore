@@ -2,11 +2,3 @@
 
 # PyCharm folder
 .idea/
-
-# Nextflow and nf-test
-.nextflow*
-work/
-results/
-.nf-test/
-.nf-test.log
-null/

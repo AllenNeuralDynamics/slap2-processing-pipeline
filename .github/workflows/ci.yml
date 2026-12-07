@@ -1,4 +1,3 @@
-# Run the pipeline with stub tasks, which needs no images.
 name: CI
 
 on:

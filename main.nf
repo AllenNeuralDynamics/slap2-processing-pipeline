@@ -1,9 +1,4 @@
 #!/usr/bin/env nextflow
-/*
- * AllenNeuralDynamics/slap2-processing-pipeline
- *
- * --input is a directory whose session subdirectories each hold a data_description.json.
- */
 
 include { validateParameters } from 'plugin/nf-schema'
 include { SLAP2_PROCESSING   } from './workflows/slap2_processing'
