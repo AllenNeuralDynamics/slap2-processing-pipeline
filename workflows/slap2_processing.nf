@@ -2,7 +2,7 @@
  * SLAP2 processing steps. One task per session.
  */
 
-include { SLAP2_PLACEHOLDER } from '../modules/local/slap2/placeholder/main'
+include { SLAP2_SMOKE_TEST } from '../modules/local/slap2/smoke_test/main'
 
 workflow SLAP2_PROCESSING {
 
@@ -10,9 +10,9 @@ workflow SLAP2_PROCESSING {
     ch_sessions // channel: [ val(meta), path(session_dir) ]
 
     main:
-    SLAP2_PLACEHOLDER(ch_sessions)
+    SLAP2_SMOKE_TEST(ch_sessions)
 
     emit:
-    results  = SLAP2_PLACEHOLDER.out.results  // channel: [ val(meta), path(dir) ]
-    versions = SLAP2_PLACEHOLDER.out.versions // channel: path(versions.yml)
+    results  = SLAP2_SMOKE_TEST.out.results  // channel: [ val(meta), path(dir) ]
+    versions = SLAP2_SMOKE_TEST.out.versions // channel: path(versions.yml)
 }

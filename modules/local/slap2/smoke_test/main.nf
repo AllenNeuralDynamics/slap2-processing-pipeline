@@ -1,4 +1,4 @@
-process SLAP2_PLACEHOLDER {
+process SLAP2_SMOKE_TEST {
     tag "${meta.id}"
     label 'process_single'
     label 'slap2_processing'
@@ -7,15 +7,15 @@ process SLAP2_PLACEHOLDER {
     tuple val(meta), path(session_dir, stageAs: 'input/*')
 
     output:
-    tuple val(meta), path("placeholder"), emit: results
-    path "versions.yml"                 , emit: versions
+    tuple val(meta), path("smoke_test"), emit: results
+    path "versions.yml"                , emit: versions
 
     script:
     def args = task.ext.args ?: ''
     """
-    slap2 placeholder \\
+    slap2-smoke-test \\
         --input_dir=input \\
-        --output_dir=placeholder \\
+        --output_dir=smoke_test \\
         ${args}
 
     cat <<-END_VERSIONS > versions.yml
@@ -26,8 +26,8 @@ process SLAP2_PLACEHOLDER {
 
     stub:
     """
-    mkdir -p placeholder
-    touch placeholder/placeholder.json
+    mkdir -p smoke_test
+    touch smoke_test/smoke_test.json
     echo '"${task.process}": {slap2-processing: stub}' > versions.yml
     """
 }
