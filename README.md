@@ -7,4 +7,4 @@ Nextflow pipeline for SLAP2 sessions, using steps from
 nextflow run pipeline/main.nf -profile docker --input data --outdir results
 ```
 
-Profiles: `codeocean`, `docker`, `slurm`, `test`.
+Profiles: `standard` (Code Ocean, the default), `docker`, `slurm`, `test`.
