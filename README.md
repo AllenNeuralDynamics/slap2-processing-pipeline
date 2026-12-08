@@ -4,10 +4,13 @@ Nextflow pipeline for SLAP2 sessions, using steps from
 [slap2-processing](https://github.com/AllenNeuralDynamics/slap2-processing).
 
 ```bash
-nextflow run pipeline/main.nf -profile docker --input data --outdir results
+nextflow run pipeline/main.nf -profile docker --input data --outdir results --container_tag dev
 ```
 
-Profiles: `standard` (Code Ocean, the default), `docker`, `slurm`, `test`.
+The image tag defaults to the pipeline version; `--container_tag` overrides it.
+
+Profiles: `standard` (Code Ocean, the default), `docker`, `slurm`, `test`. On Code Ocean this
+repository runs as [this pipeline](https://codeocean.allenneuraldynamics.org/capsule/3238267/tree).
 
 `--input` is a session directory or a directory of sessions, local or `s3://`.
 
