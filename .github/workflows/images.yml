@@ -21,6 +21,11 @@ permissions:
   contents: read
   packages: write
 
+# A newer build of the same tag cancels an older one; each release builds in its own group.
+concurrency:
+  group: images-${{ github.event_name == 'push' && 'dev' || inputs.tag || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   resolve:
     name: Resolve tag

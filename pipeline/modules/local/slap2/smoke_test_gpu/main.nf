@@ -20,7 +20,7 @@ process SLAP2_SMOKE_TEST_GPU {
     export CO_MEMORY=${task.memory ? task.memory.toBytes() : ''}
 
     slap2-smoke-test \\
-        --input_dir=${session_dir} \\
+        --input_dir="${session_dir}" \\
         --output_dir=${prefix} \\
         --require_gpu=true \\
         ${args}
