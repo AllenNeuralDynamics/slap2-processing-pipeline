@@ -1,5 +1,5 @@
-include { SLAP2_SMOKE_TEST as SLAP2_SMOKE_TEST_CPU } from '../modules/local/slap2/smoke_test/main'
-include { SLAP2_SMOKE_TEST as SLAP2_SMOKE_TEST_GPU } from '../modules/local/slap2/smoke_test/main'
+include { SLAP2_SMOKE_TEST_CPU } from '../modules/local/slap2/smoke_test_cpu/main'
+include { SLAP2_SMOKE_TEST_GPU } from '../modules/local/slap2/smoke_test_gpu/main'
 
 workflow SLAP2_PROCESSING {
 

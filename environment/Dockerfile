@@ -13,7 +13,7 @@ ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
 
 # procps: Nextflow reads task metrics with ps. build-essential: slap2_utils compiles a Cython extension.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends bash build-essential ca-certificates git procps libgl1 libglib2.0-0 \
+    && apt-get install -y --no-install-recommends build-essential ca-certificates git procps libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 RUN python -m pip install --no-cache-dir "uv==${UV_VERSION}"
@@ -30,5 +30,3 @@ RUN git clone --quiet "${LIBRARY_REPO}" /opt/library \
 
 # Links the ghcr package to this repository, so the repository's workflows can push to it.
 LABEL org.opencontainers.image.source="https://github.com/AllenNeuralDynamics/slap2-processing-pipeline"
-
-CMD ["bash"]

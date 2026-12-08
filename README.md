@@ -20,4 +20,4 @@ Profiles: `standard` (Code Ocean, the default), `docker`, `slurm`, `test`.
 - On ACL-only storage, where new files show `----------+`, add an inherited owner entry to the work
   directory and the clone: `nfs4_setfacl -R -a 'A:fd:OWNER@:rwaDdxtTnNcCoy' <dir>`.
 - Submit the head job on a partition without a one-job-per-user limit, with time for the whole run.
-- GPU tasks request `--gres=gpu:1`; set `GPU_CLUSTER_OPTIONS` to choose a model.
+- Tasks labelled `process_gpu` request `--gres=gpu:1`; set `GPU_CLUSTER_OPTIONS` to choose a model.

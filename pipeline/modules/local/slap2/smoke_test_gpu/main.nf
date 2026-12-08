@@ -1,6 +1,8 @@
-process SLAP2_SMOKE_TEST {
+process SLAP2_SMOKE_TEST_GPU {
     tag "${meta.id}"
     label 'process_single'
+    label 'process_gpu'
+    label 'gpu'
     label 'slap2_processing'
 
     input:
@@ -12,11 +14,12 @@ process SLAP2_SMOKE_TEST {
 
     script:
     def args = task.ext.args ?: ''
-    prefix = task.ext.prefix ?: 'smoke_test'
+    prefix = task.ext.prefix ?: 'smoke_test_gpu'
     """
     slap2-smoke-test \\
         --input_dir=input \\
         --output_dir=${prefix} \\
+        --require_gpu=true \\
         ${args}
 
     cat <<-END_VERSIONS > versions.yml
@@ -26,7 +29,7 @@ process SLAP2_SMOKE_TEST {
     """
 
     stub:
-    prefix = task.ext.prefix ?: 'smoke_test'
+    prefix = task.ext.prefix ?: 'smoke_test_gpu'
     """
     mkdir -p ${prefix}
     touch ${prefix}/smoke_test.json
