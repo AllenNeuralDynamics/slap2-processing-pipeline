@@ -7,15 +7,16 @@ process SLAP2_SMOKE_TEST {
     tuple val(meta), path(session_dir, stageAs: 'input/*')
 
     output:
-    tuple val(meta), path("smoke_test"), emit: results
-    path "versions.yml"                , emit: versions
+    tuple val(meta), path("${prefix}"), emit: results
+    path "versions.yml"               , emit: versions
 
     script:
     def args = task.ext.args ?: ''
+    prefix = task.ext.prefix ?: 'smoke_test'
     """
     slap2-smoke-test \\
         --input_dir=input \\
-        --output_dir=smoke_test \\
+        --output_dir=${prefix} \\
         ${args}
 
     cat <<-END_VERSIONS > versions.yml
@@ -25,9 +26,10 @@ process SLAP2_SMOKE_TEST {
     """
 
     stub:
+    prefix = task.ext.prefix ?: 'smoke_test'
     """
-    mkdir -p smoke_test
-    touch smoke_test/smoke_test.json
+    mkdir -p ${prefix}
+    touch ${prefix}/smoke_test.json
     echo '"${task.process}": {slap2-processing: stub}' > versions.yml
     """
 }

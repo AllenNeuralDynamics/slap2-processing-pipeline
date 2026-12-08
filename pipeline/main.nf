@@ -6,8 +6,13 @@ include { SLAP2_PROCESSING   } from './workflows/slap2_processing'
 workflow {
     validateParameters()
 
+    def input = params.input.toString().replaceAll('/+$', '')
+    def pattern = file("${input}/data_description.json").exists()
+        ? "${input}/data_description.json"
+        : "${input}/*/data_description.json"
+
     ch_sessions = channel
-        .fromPath("${params.input}/*/data_description.json")
+        .fromPath(pattern)
         .ifEmpty { error("No session directories with a data_description.json under ${params.input}") }
         .map { description -> [[id: description.parent.name], description.parent] }
 

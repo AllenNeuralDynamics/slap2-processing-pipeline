@@ -62,6 +62,8 @@ jobs:
       fail-fast: false
       matrix:
         image: ${{ fromJSON(needs.resolve.outputs.images) }}
+    env:
+      IMAGE_REF: ghcr.io/allenneuraldynamics/${{ matrix.image }}:${{ needs.resolve.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,9 +94,15 @@ jobs:
           file: environment/Dockerfile
           platforms: linux/amd64
           provenance: false
-          push: true
+          load: true
           build-args: |
             LIBRARY_REPO=${{ steps.args.outputs.repo }}
             LIBRARY_REF=${{ steps.args.outputs.ref }}
             PYTHON_VERSION=${{ steps.args.outputs.python }}
-          tags: ghcr.io/allenneuraldynamics/${{ matrix.image }}:${{ needs.resolve.outputs.tag }}
+          tags: ${{ env.IMAGE_REF }}
+
+      - name: Check entry point
+        run: docker run --rm "$IMAGE_REF" slap2-smoke-test --help
+
+      - name: Push
+        run: docker push "$IMAGE_REF"

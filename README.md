@@ -8,3 +8,16 @@ nextflow run pipeline/main.nf -profile docker --input data --outdir results
 ```
 
 Profiles: `standard` (Code Ocean, the default), `docker`, `slurm`, `test`.
+
+`--input` is a session directory or a directory of sessions, local or `s3://`.
+
+## SLURM
+
+- Large or reused sessions: download first (`aws s3 sync --no-sign-request`) and pass the folder;
+  local folders are linked into tasks, S3 sessions are copied.
+- Pull the image once before runs that share an Apptainer cache (`apptainer pull`); concurrent
+  pulls can fail with `Stale file handle`. A cached `dev` image is not refreshed when `dev` moves.
+- On ACL-only storage, where new files show `----------+`, add an inherited owner entry to the work
+  directory and the clone: `nfs4_setfacl -R -a 'A:fd:OWNER@:rwaDdxtTnNcCoy' <dir>`.
+- Submit the head job on a partition without a one-job-per-user limit, with time for the whole run.
+- GPU tasks request `--gres=gpu:1`; set `GPU_CLUSTER_OPTIONS` to choose a model.
