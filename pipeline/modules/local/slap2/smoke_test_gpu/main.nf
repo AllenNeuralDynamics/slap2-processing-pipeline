@@ -16,6 +16,9 @@ process SLAP2_SMOKE_TEST_GPU {
     def args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: 'smoke_test_gpu'
     """
+    export CO_CPUS=${task.cpus}
+    export CO_MEMORY=${task.memory ? task.memory.toBytes() : ''}
+
     slap2-smoke-test \\
         --input_dir=input \\
         --output_dir=${prefix} \\
