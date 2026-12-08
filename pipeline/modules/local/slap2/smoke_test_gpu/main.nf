@@ -24,7 +24,7 @@ process SLAP2_SMOKE_TEST_GPU {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        slap2-processing: \$(python -c 'from importlib.metadata import version; print(version("slap2-processing-library"))')
+        slap2-processing: \$(python -c 'from importlib.metadata import version; print(version("slap2-processing"))')
     END_VERSIONS
     """
 
