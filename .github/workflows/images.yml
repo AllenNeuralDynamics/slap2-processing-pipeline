@@ -33,10 +33,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
+          fetch-depth: ${{ github.event_name == 'workflow_run' && '0' || '1' }}
+
+      # The release workflow tags a version-bump commit on top of the commit that triggered it,
+      # or tags nothing when no bump is needed.
+      - name: Check out the release
+        if: github.event_name == 'workflow_run'
+        env:
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          for RELEASE in $(git tag --list 'v*'); do
+            if [ "$(git rev-parse -q --verify "$RELEASE^{commit}^")" = "$HEAD_SHA" ]; then
+              git checkout --detach "$RELEASE"
+              exit 0
+            fi
+          done
+          echo "::notice::No release was tagged for $HEAD_SHA"
+          echo "skip=true" >> "$GITHUB_ENV"
 
       - name: Resolve tag
         id: tag
+        if: env.skip != 'true'
         env:
           EVENT: ${{ github.event_name }}
           INPUT_TAG: ${{ inputs.tag }}
@@ -57,6 +74,7 @@ jobs:
   build:
     name: Build ${{ matrix.image }}:${{ needs.resolve.outputs.tag }}
     needs: resolve
+    if: needs.resolve.outputs.tag != ''
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

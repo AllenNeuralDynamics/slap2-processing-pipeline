@@ -18,7 +18,7 @@ process SLAP2_SMOKE_TEST_CPU {
     export CO_MEMORY=${task.memory ? task.memory.toBytes() : ''}
 
     slap2-smoke-test \\
-        --input_dir=input \\
+        --input_dir=${session_dir} \\
         --output_dir=${prefix} \\
         ${args}
 
