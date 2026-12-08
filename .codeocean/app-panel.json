@@ -1,0 +1,22 @@
+{
+	"version": 1,
+	"named_parameters": true,
+	"parameters": [
+		{
+			"id": "kteapyQWMiOBpsSt",
+			"name": "input",
+			"param_name": "input",
+			"help_text": "defaults to /data if unset",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "qnj2UpmuSEAqJgyA",
+			"name": "container_tag",
+			"param_name": "container_tag",
+			"help_text": "Defaults to env.PIPELINE_VERSION",
+			"type": "text",
+			"value_type": "string"
+		}
+	]
+}
