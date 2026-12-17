@@ -1,7 +1,7 @@
 {
     "slap2-processing": {
         "library_repo": "https://github.com/AllenNeuralDynamics/slap2-processing",
-        "library_ref": "00ec547649913afd5c1fb4be36927f9fafa50009",
+        "library_ref": "87c2930e2c37ddadbbca0fd12e973e20609ea300",
         "python": "3.12"
     }
 }
