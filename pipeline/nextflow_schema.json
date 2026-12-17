@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/AllenNeuralDynamics/slap2-processing-pipeline/main/pipeline/nextflow_schema.json",
+    "title": "AllenNeuralDynamics/slap2-processing-pipeline parameters",
+    "description": "SLAP2 two-photon imaging processing.",
+    "type": "object",
+    "$defs": {
+        "input_output_options": {
+            "title": "Input/output options",
+            "type": "object",
+            "required": ["input", "outdir"],
+            "properties": {
+                "input": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "exists": true,
+                    "description": "Session directory, or a directory of sessions, each with a data_description.json. Local path or s3:// URL."
+                },
+                "outdir": {
+                    "type": "string",
+                    "format": "directory-path",
+                    "description": "Directory the results are written to."
+                }
+            }
+        },
+        "container_options": {
+            "title": "Container options",
+            "type": "object",
+            "properties": {
+                "container_registry": {
+                    "type": "string",
+                    "default": "ghcr.io/allenneuraldynamics",
+                    "description": "Registry holding the step images."
+                },
+                "container_tag": {
+                    "type": "string",
+                    "description": "Tag of the step images. Defaults to the pipeline version; development runs use dev."
+                }
+            }
+        },
+        "backend_options": {
+            "title": "Backend options",
+            "type": "object",
+            "properties": {
+                "slurm_queue": {
+                    "type": "string",
+                    "description": "SLURM partition for the slurm profile."
+                }
+            }
+        }
+    },
+    "allOf": [
+        { "$ref": "#/$defs/input_output_options" },
+        { "$ref": "#/$defs/container_options" },
+        { "$ref": "#/$defs/backend_options" }
+    ]
+}

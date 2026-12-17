@@ -1,0 +1,131 @@
+name: Images
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - environment/**
+      - .github/workflows/images.yml
+  workflow_run:
+    workflows: ["Tag and publish"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Container tag to push
+        required: true
+        default: dev
+
+permissions:
+  contents: read
+  packages: write
+
+# A newer build of the same tag cancels an older one; each release builds in its own group.
+concurrency:
+  group: images-${{ github.event_name == 'push' && 'dev' || inputs.tag || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  resolve:
+    name: Resolve tag
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      ref: ${{ steps.tag.outputs.ref }}
+      images: ${{ steps.images.outputs.images }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'workflow_run' && '0' || '1' }}
+
+      # The release workflow tags a version-bump commit on top of the commit that triggered it,
+      # or tags nothing when no bump is needed.
+      - name: Check out the release
+        if: github.event_name == 'workflow_run'
+        env:
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          for RELEASE in $(git tag --list 'v*'); do
+            if [ "$(git rev-parse -q --verify "$RELEASE^{commit}^")" = "$HEAD_SHA" ]; then
+              git checkout --detach "$RELEASE"
+              exit 0
+            fi
+          done
+          echo "::notice::No release was tagged for $HEAD_SHA"
+          echo "skip=true" >> "$GITHUB_ENV"
+
+      - name: Resolve tag
+        id: tag
+        if: env.skip != 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          case "$EVENT" in
+            push) TAG=dev ;;
+            workflow_dispatch) TAG="$INPUT_TAG" ;;
+            workflow_run) TAG=$(sed -n 's/.*PIPELINE_VERSION = "\([^"]*\)".*/\1/p' pipeline/nextflow.config) ;;
+          esac
+          [[ "$TAG" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]] || { echo "::error::Invalid tag '$TAG'"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: List images
+        id: images
+        run: echo "images=$(jq -c 'keys' environment/images.json)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.image }}:${{ needs.resolve.outputs.tag }}
+    needs: resolve
+    if: needs.resolve.outputs.tag != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ${{ fromJSON(needs.resolve.outputs.images) }}
+    env:
+      IMAGE_REF: ghcr.io/allenneuraldynamics/${{ matrix.image }}:${{ needs.resolve.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.ref }}
+
+      - name: Read build arguments
+        id: args
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          {
+            echo "repo=$(jq -r --arg i "$IMAGE" '.[$i].library_repo' environment/images.json)"
+            echo "ref=$(jq -r --arg i "$IMAGE" '.[$i].library_ref' environment/images.json)"
+            echo "python=$(jq -r --arg i "$IMAGE" '.[$i].python' environment/images.json)"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: environment
+          file: environment/Dockerfile
+          platforms: linux/amd64
+          provenance: false
+          load: true
+          build-args: |
+            LIBRARY_REPO=${{ steps.args.outputs.repo }}
+            LIBRARY_REF=${{ steps.args.outputs.ref }}
+            PYTHON_VERSION=${{ steps.args.outputs.python }}
+          tags: ${{ env.IMAGE_REF }}
+
+      - name: Check entry point
+        run: docker run --rm "$IMAGE_REF" slap2-smoke-test --help
+
+      - name: Push
+        run: docker push "$IMAGE_REF"

@@ -1,0 +1,22 @@
+{
+	"version": 1,
+	"named_parameters": true,
+	"parameters": [
+		{
+			"id": "kteapyQWMiOBpsSt",
+			"name": "input",
+			"param_name": "input",
+			"help_text": "Session directory, or a directory of sessions, each with a data_description.json. Local path or s3:// URL. Defaults to /data.",
+			"type": "text",
+			"value_type": "string"
+		},
+		{
+			"id": "qnj2UpmuSEAqJgyA",
+			"name": "container_tag",
+			"param_name": "container_tag",
+			"help_text": "Image tag. Defaults to the pipeline version; set a branch image tag to test unreleased code.",
+			"type": "text",
+			"value_type": "string"
+		}
+	]
+}
