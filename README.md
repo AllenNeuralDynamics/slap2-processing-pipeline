@@ -15,7 +15,7 @@ repository runs as [this pipeline](https://codeocean.allenneuraldynamics.org/cap
 `--input` is a session directory or a directory of sessions, local or `s3://`.
 
 Steps: `SLAP2_BUILD_TRIALS` runs `build-trials` on each session's raw `.dat` files and writes
-`<outdir>/<session>/trial_table.h5`; the smoke tests check the CPU and GPU images.
+`<outdir>/<session>/trial_table.h5`.
 
 ## SLURM
 

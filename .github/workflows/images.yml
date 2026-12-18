@@ -125,9 +125,7 @@ jobs:
           tags: ${{ env.IMAGE_REF }}
 
       - name: Check entry point
-        run: |
-          docker run --rm "$IMAGE_REF" slap2-smoke-test --help
-          docker run --rm "$IMAGE_REF" build-trials --help
+        run: docker run --rm "$IMAGE_REF" build-trials --help
 
       - name: Push
         run: docker push "$IMAGE_REF"
