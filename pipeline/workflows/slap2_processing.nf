@@ -1,5 +1,4 @@
-include { SLAP2_SMOKE_TEST_CPU } from '../modules/local/slap2/smoke_test_cpu/main'
-include { SLAP2_SMOKE_TEST_GPU } from '../modules/local/slap2/smoke_test_gpu/main'
+include { SLAP2_BUILD_TRIALS    } from '../modules/local/slap2/build_trials/main'
 
 workflow SLAP2_PROCESSING {
 
@@ -7,10 +6,9 @@ workflow SLAP2_PROCESSING {
     ch_sessions
 
     main:
-    SLAP2_SMOKE_TEST_CPU(ch_sessions)
-    SLAP2_SMOKE_TEST_GPU(SLAP2_SMOKE_TEST_CPU.out.results)
+    SLAP2_BUILD_TRIALS(ch_sessions)
 
     emit:
-    results  = SLAP2_SMOKE_TEST_GPU.out.results
-    versions = SLAP2_SMOKE_TEST_CPU.out.versions.mix(SLAP2_SMOKE_TEST_GPU.out.versions)
+    results  = SLAP2_BUILD_TRIALS.out.results
+    versions = SLAP2_BUILD_TRIALS.out.versions
 }
