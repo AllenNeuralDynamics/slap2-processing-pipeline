@@ -5,7 +5,7 @@ process SLAP2_MOTION_CORRECTION {
     label 'gpu'
 
     input:
-    tuple val(meta), path(trial_table, stageAs: 'table/*')
+    tuple val(meta), path(trial_table, stageAs: 'table/*'), path(session_dir, stageAs: 'input/*')
 
     output:
     tuple val(meta), path("trial_table.h5"), path("motion_correction"), emit: results
