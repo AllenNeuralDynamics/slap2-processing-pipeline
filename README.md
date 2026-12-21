@@ -14,8 +14,14 @@ repository runs as [this pipeline](https://codeocean.allenneuraldynamics.org/cap
 
 `--input` is a session directory or a directory of sessions, local or `s3://`.
 
-Steps: `SLAP2_BUILD_TRIALS` runs `build-trials` on each session's raw `.dat` files and writes
-`<outdir>/<session>/trial_table.h5`.
+Steps, run in order for each session:
+
+1. `SLAP2_BUILD_TRIALS` runs `build-trials` on the session's raw `.dat` files and writes
+   `<outdir>/<session>/trial_table.h5`.
+2. `SLAP2_MOTION_CORRECTION` runs `run-motion-correction --device=cuda` on the trial table output from step 1. GPU is required for this step.
+
+Extra command-line arguments for either step can be set with `ext.args` for its process in
+`pipeline/conf/modules.config`.
 
 ## SLURM
 

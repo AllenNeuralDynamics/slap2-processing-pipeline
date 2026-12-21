@@ -7,7 +7,7 @@ process SLAP2_BUILD_TRIALS {
     tuple val(meta), path(session_dir, stageAs: 'input/*')
 
     output:
-    tuple val(meta), path("trial_table*.h5"), emit: results
+    tuple val(meta), path("trial_table*.h5"), emit: trial_table
     path "versions.yml"                     , emit: versions
 
     script:
