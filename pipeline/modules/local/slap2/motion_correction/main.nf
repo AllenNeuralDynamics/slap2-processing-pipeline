@@ -26,6 +26,8 @@ process SLAP2_MOTION_CORRECTION {
     "${task.process}":
         slap2-processing: \$(python -c 'from importlib.metadata import version; print(version("slap2-processing"))')
     END_VERSIONS
+
+    cp -L table/trial_table.h5 .
     """
 
     stub:
