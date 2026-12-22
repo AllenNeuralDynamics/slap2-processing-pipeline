@@ -7,8 +7,9 @@ process SLAP2_BUILD_TRIALS {
     tuple val(meta), path(session_dir, stageAs: 'input/*')
 
     output:
-    tuple val(meta), path("trial_table*.h5"), emit: results
-    path "versions.yml"                     , emit: versions
+    tuple val(meta), path("trial_table.h5")                    , emit: trial_table
+    tuple val(meta), path("trial_table_untrimmed.h5", optional: true), emit: trial_table_untrimmed
+    path "versions.yml"                                        , emit: versions
 
     script:
     def args = task.ext.args ?: ''
@@ -30,6 +31,7 @@ process SLAP2_BUILD_TRIALS {
     stub:
     """
     touch trial_table.h5
+    touch trial_table_untrimmed.h5
     echo '"${task.process}": {slap2-processing: stub}' > versions.yml
     """
 }
