@@ -31,6 +31,7 @@ process SLAP2_BUILD_TRIALS {
     stub:
     """
     touch trial_table.h5
+    touch trial_table_untrimmed.h5
     echo '"${task.process}": {slap2-processing: stub}' > versions.yml
     """
 }
